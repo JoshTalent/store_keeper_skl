@@ -1,0 +1,61 @@
+{
+  "name": "school-stock",
+  "version": "1.0.0",
+  "description": "School Stock Management System Desktop App",
+  "main": "electron/main.js",
+  "scripts": {
+    "electron:start": "electron electron/main.js",
+    "build-frontend": "cd stock_frontend && npm run build",
+    "package": "npm run build-frontend && electron-builder",
+    "start": "node server/index.js",
+    "dev":"nodemon server/index.js "
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JoshTalent/SCHOOL_STOCK.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^40.1.0",
+    "electron-builder": "^26.7.0"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^12.6.2",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "docx": "^9.5.1",
+    "dotenv": "^17.2.3",
+    "exceljs": "^4.4.0",
+    "express": "^4.18.2",
+    "fs": "^0.0.1-security",
+    "json2csv": "^6.0.0-alpha.2",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.3.1",
+    "nodemon": "^3.1.14",
+    "pdfkit": "^0.17.2",
+    "sqlite3": "^5.1.7"
+  },
+  "build": {
+    "appId": "com.josh.talent.schoolstock",
+    "productName": "School Stock",
+    "directories": {
+      "buildResources": "assets",
+      "output": "release"
+    },
+    "files": [
+      "stock_frontend/dist/**/*",
+      "electron/**/*",
+      "server/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "assets/icon.ico"
+    }
+  }
+}
